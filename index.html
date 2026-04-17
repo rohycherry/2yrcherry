@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>২ বছরের বাগ হান্টিং রোডম্যাপ | ক্লাউড ব্যাকআপ সহ</title>
+    <title>২ বছরের বাগ হান্টিং রোডম্যাপ | আপনার যাত্রার চার্ট</title>
     <style>
         * {
             margin: 0;
@@ -13,7 +13,7 @@
 
         body {
             background: linear-gradient(135deg, #0a0f1e 0%, #0c1222 100%);
-            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
             color: #eef2ff;
             padding: 2rem 1rem;
             line-height: 1.5;
@@ -24,6 +24,7 @@
             margin: 0 auto;
         }
 
+        /* হেডার স্টাইল */
         .header {
             text-align: center;
             margin-bottom: 3rem;
@@ -56,6 +57,7 @@
             margin: 0 auto;
         }
 
+        /* প্রগ্রেস ব্যাজ */
         .stats-bar {
             display: flex;
             justify-content: space-between;
@@ -88,51 +90,20 @@
             box-shadow: 0 0 6px #10b981;
         }
 
-        .cloud-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            background: #1e293b;
-            padding: 0.75rem 1.2rem;
-            border-radius: 48px;
-            margin-bottom: 2rem;
-            align-items: center;
-            justify-content: center;
+        /* মাস কার্ড */
+        .year-section {
+            margin-bottom: 3rem;
         }
 
-        .cloud-btn {
-            background: #0f172a;
-            border: 1px solid #3b82f6;
-            color: #60a5fa;
-            padding: 0.4rem 1rem;
-            border-radius: 40px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .cloud-btn:hover {
-            background: #3b82f6;
-            color: white;
-            border-color: white;
-        }
-
-        .gist-input {
-            background: #0f172a;
-            border: 1px solid #475569;
-            color: white;
-            padding: 0.4rem 1rem;
-            border-radius: 40px;
-            font-size: 0.75rem;
-            width: 280px;
-            max-width: 60%;
-        }
-
-        .status-msg {
-            font-size: 0.7rem;
-            color: #94a3b8;
-            margin-left: 0.5rem;
+        .year-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 5px solid #3b82f6;
+            background: linear-gradient(90deg, #1e293b, transparent);
+            padding: 0.5rem 1rem;
+            border-radius: 16px;
         }
 
         .month-grid {
@@ -147,12 +118,14 @@
             border-radius: 28px;
             border: 1px solid #1e293b;
             overflow: hidden;
-            transition: transform 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
         }
 
         .month-card:hover {
             transform: translateY(-4px);
             border-color: #334155;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.5);
         }
 
         .month-header {
@@ -168,6 +141,7 @@
         .month-name {
             font-weight: 800;
             font-size: 1.2rem;
+            letter-spacing: -0.3px;
         }
 
         .date-range {
@@ -184,12 +158,13 @@
             font-size: 0.75rem;
             font-weight: 600;
             text-transform: uppercase;
+            letter-spacing: 1px;
             color: #facc15;
             border-bottom: 1px solid #1e293b;
         }
 
         .weeks-list {
-            padding: 1rem 1.2rem 1.2rem;
+            padding: 1rem 1.2rem 1.2rem 1.2rem;
             display: flex;
             flex-direction: column;
             gap: 0.9rem;
@@ -213,8 +188,8 @@
             flex-shrink: 0;
             margin-top: 2px;
             cursor: pointer;
-            border: 1px solid #475569;
             transition: 0.1s;
+            border: 1px solid #475569;
         }
 
         .week-check.checked {
@@ -234,7 +209,18 @@
             font-weight: bold;
         }
 
-        .reset-btn, .save-cloud-btn {
+        .week-text {
+            flex: 1;
+            color: #cbd5e1;
+        }
+
+        .reset-area {
+            text-align: right;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .reset-btn {
             background: #1e293b;
             border: 1px solid #475569;
             color: #facc15;
@@ -242,11 +228,13 @@
             border-radius: 40px;
             font-weight: 500;
             cursor: pointer;
+            transition: 0.2s;
             font-size: 0.8rem;
         }
 
         .reset-btn:hover {
             background: #334155;
+            border-color: #facc15;
         }
 
         footer {
@@ -259,26 +247,30 @@
         }
 
         @media (max-width: 700px) {
-            .month-grid { grid-template-columns: 1fr; }
-            .stats-bar { flex-direction: column; }
-            .cloud-bar { flex-direction: column; align-items: stretch; }
-            .gist-input { width: auto; }
+            body {
+                padding: 1rem;
+            }
+            .month-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-bar {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        button {
+            background: none;
+            border: none;
         }
     </style>
 </head>
 <body>
 <div class="container">
     <div class="header">
-        <div class="badge">🚀 ২৪ মাস · ৯৬ সপ্তাহ · ক্লাউড ব্যাকআপ</div>
+        <div class="badge">🚀 ২৪ মাস · ৯৬ সপ্তাহ</div>
         <h1>🛡️ বাগ হান্টিং রোডম্যাপ</h1>
         <p class="sub">HackerOne · Bugcrowd · ওয়েব সিকিউরিটি · ২ বছরের ভিশন</p>
-    </div>
-
-    <div class="cloud-bar">
-        <input type="text" id="gistIdInput" class="gist-input" placeholder="Gist ID (ঐচ্ছিক, ব্যাকআপের জন্য)">
-        <button class="cloud-btn" id="backupToCloudBtn">☁️ ক্লাউডে ব্যাকআপ সেভ</button>
-        <button class="cloud-btn" id="restoreFromCloudBtn">⬇️ ক্লাউড থেকে রিস্টোর</button>
-        <span id="cloudStatus" class="status-msg"></span>
     </div>
 
     <div class="stats-bar" id="statsBar">
@@ -290,33 +282,192 @@
 
     <div id="roadmapContainer"></div>
     <footer>
-        ✅ সপ্তাহের বক্সে ক্লিক করুন — অটো সেভ লোকালে।<br>
-        ☁️ জিআইডি দিয়ে ক্লাউডে ব্যাকআপ রাখুন (যেকোনো ডিভাইস থেকে রিস্টোর করা যাবে)।<br>
-        💡 GitHub Gist তৈরি করুন: gist.github.com → "Create secret gist" → ফাইলের নাম `progress.json` → কন্টেন্ট `{}` → তৈরি -> URL থেকে আইডি কপি।
+        📌 প্রতিটি সপ্তাহের ✅ বক্সে ক্লিক করুন — আপনার প্রগ্রেস সেভ হবে ব্রাউজারে। <br>
+        💪 ২ বছর পর এই চার্ট দেখে নিজেকে গর্বিত বোধ করুন। প্রতিদিন ছোট ছোট পদক্ষেপ।
     </footer>
 </div>
 
 <script>
-    // ---------- রোডম্যাপ ডাটা ----------
+    // ----- রোডম্যাপ ডাটা (আপনার দেওয়া চার্ট অনুযায়ী) -----
     const year1Months = [
-        { name: "মাস ১", date: "১ মে – ৩১ মে", focus: "ইন্টারনেট, HTTP, লিনাক্স", weeks: ["সপ্তাহ ১: ইন্টারনেট ও DNS বোঝা","সপ্তাহ ২: HTTP রিকুয়েস্ট/রেসপন্স ও হেডার","সপ্তাহ ৩: লিনাক্স বেসিক কমান্ড","সপ্তাহ ৪: Burp Suite ইনস্টল ও প্রোক্সি সেটআপ"] },
+        { name: "মাস ১", date: "১ মে – ৩১ মে", focus: "ইন্টারনেট, HTTP, লিনাক্স", weeks: ["সপ্তাহ ১: ইন্টারনেট ও DNS বোঝা","সপ্তাহ ২: HTTP রিকুয়েস্ট/রেসপন্স ও হেডার","সপ্তাহ ৩: লিনাক্স বেসিক কমান্ড (ls, cd, grep, chmod)","সপ্তাহ ৪: Burp Suite ইনস্টল ও প্রোক্সি সেটআপ"] },
         { name: "মাস ২", date: "১ জুন – ৩০ জুন", focus: "HTML, CSS, জাভাস্ক্রিপ্ট বেসিক", weeks: ["সপ্তাহ ৫: HTML ট্যাগ ও ডম স্ট্রাকচার","সপ্তাহ ৬: CSS সিলেক্টর ও পেজ রেন্ডারিং","সপ্তাহ ৭: জাভাস্ক্রিপ্ট ভেরিয়েবল, ফাংশন, ইভেন্ট","সপ্তাহ ৮: ব্রাউজারের ডেভেলপার টুলসে JS ডিবাগ"] },
         { name: "মাস ৩", date: "১ জুলাই – ৩১ জুলাই", focus: "পাইথন প্রোগ্রামিং শুরু", weeks: ["সপ্তাহ ৯: পাইথন সিনট্যাক্স ও ডাটা টাইপ","সপ্তাহ ১০: লুপ, কন্ডিশন, ফাংশন","সপ্তাহ ১১: requests লাইব্রেরি দিয়ে HTTP রিকুয়েস্ট","সপ্তাহ ১২: ফাইল রিড/রাইট ও বেসিক স্ক্রিপ্টিং"] },
-        { name: "মাস ৪", date: "১ আগস্ট – ৩১ আগস্ট", focus: "গুগল ডরকিং ও রিকন বেসিক", weeks: ["সপ্তাহ ১৩: গুগল ডরক অপারেটর","সপ্তাহ ১৪: সাবডোমেইন খোঁজা","সপ্তাহ ১৫: ওয়েব আর্কাইভ থেকে এন্ডপয়েন্ট","সপ্তাহ ১৬: অ্যাসেট নোট করা"] },
-        { name: "মাস ৫", date: "১ সেপ্টেম্বর – ৩০ সেপ্টেম্বর", focus: "IDOR ও অথরাইজেশন বাগ", weeks: ["সপ্তাহ ১৭: IDOR ধারণা ও উদাহরণ","সপ্তাহ ১৮: PortSwigger IDOR ল্যাব","সপ্তাহ ১৯: বাস্তব সাইটে IDOR টেস্টিং","সপ্তাহ ২০: রিপোর্ট রাইটিং প্র্যাকটিস"] },
-        { name: "মাস ৬", date: "১ অক্টোবর – ৩১ অক্টোবর", focus: "XSS (Reflected + Stored)", weeks: ["সপ্তাহ ২১: XSS ডকুমেন্টেশন পড়া","সপ্তাহ ২২: Reflected XSS ল্যাব","সপ্তাহ ২৩: Stored XSS ল্যাব","সপ্তাহ ২৪: ০xPrial XSS PHP স্ক্রিপ্ট"] },
-        { name: "মাস ৭", date: "১ নভেম্বর – ৩০ নভেম্বর", focus: "DOM XSS ও SQL ইনজেকশন শুরু", weeks: ["সপ্তাহ ২৫: DOM based XSS","সপ্তাহ ২৬: SQL ইনজেকশন বেসিক","সপ্তাহ ২৭: ইউনিয়ন বেসড SQLi","সপ্তাহ ২৮: SQLmap টুল বোঝা"] },
-        { name: "মাস ৮", date: "১ ডিসেম্বর – ৩১ ডিসেম্বর", focus: "SQL ইনজেকশন অ্যাডভান্স ও প্রথম VDP রিপোর্ট", weeks: ["সপ্তাহ ২৯: ব্লাইন্ড SQLi","সপ্তাহ ৩০: WAF বাইপাস টেকনিক","সপ্তাহ ৩১: VDP প্রোগ্রাম বাছাই","সপ্তাহ ৩২: প্রথম রিপোর্ট জমা"] },
-        { name: "মাস ৯", date: "১ জানুয়ারি – ৩১ জানুয়ারি", focus: "CSRF ও SSRF", weeks: ["সপ্তাহ ৩৩: CSRF টোকেন মিসিং","সপ্তাহ ৩৪: CSRF পিওসি HTML","সপ্তাহ ৩৫: SSRF ইন্টারনাল অ্যাক্সেস","সপ্তাহ ৩৬: SSRF ক্লাউড মেটাডাটা"] },
-        { name: "মাস ১০", date: "১ ফেব্রুয়ারি – ২৮ ফেব্রুয়ারি", focus: "XXE ও ফাইল আপলোড", weeks: ["সপ্তাহ ৩৭: XXE XML পার্সার","সপ্তাহ ৩৮: XXE ল্যাব","সপ্তাহ ৩৯: ফাইল আপলোড শেল","সপ্তাহ ৪০: কন্টেন্ট টাইপ বাইপাস"] },
-        { name: "মাস ১১", date: "১ মার্চ – ৩১ মার্চ", focus: "কম্যান্ড ইনজেকশন ও রেস কন্ডিশন", weeks: ["সপ্তাহ ৪১: কম্যান্ড ইনজেকশন","সপ্তাহ ৪২: ব্লাইন্ড কম্যান্ড ইনজেকশন","সপ্তাহ ৪৩: রেস কন্ডিশন ধারণা","সপ্তাহ ৪৪: Turbo Intruder টেস্ট"] },
-        { name: "মাস ১২", date: "১ এপ্রিল – ৩০ এপ্রিল", focus: "রাইটআপ এনালাইসিস ও প্র্যাকটিস ক্যাম্প", weeks: ["সপ্তাহ ৪৫: HackerOne Hacktivity ১০ রিপোর্ট","সপ্তাহ ৪৬: ০xPrial ও তাহসিন রিসোর্স","সপ্তাহ ৪৭: নোটস রিভিশন","সপ্তাহ ৪৮: বছর ১ ফাইনাল টেস্ট"] }
+        { name: "মাস ৪", date: "১ আগস্ট – ৩১ আগস্ট", focus: "গুগল ডরকিং ও রিকন বেসিক", weeks: ["সপ্তাহ ১৩: গুগল ডরক অপারেটর (site, inurl, intitle)","সপ্তাহ ১৪: সাবডোমেইন খোঁজা (Sublist3r, crt.sh)","সপ্তাহ ১৫: ওয়েব আর্কাইভ থেকে এন্ডপয়েন্ট বের করা","সপ্তাহ ১৬: অ্যাসেট নোট করা ও ম্যানেজ করা"] },
+        { name: "মাস ৫", date: "১ সেপ্টেম্বর – ৩০ সেপ্টেম্বর", focus: "IDOR ও অথরাইজেশন বাগ", weeks: ["সপ্তাহ ১৭: IDOR ধারণা ও উদাহরণ পড়া","সপ্তাহ ১৮: PortSwigger IDOR ল্যাব সমাধান","সপ্তাহ ১৯: বাস্তব সাইটে IDOR টেস্টিং (VDP)","সপ্তাহ ২০: রিপোর্ট রাইটিং প্র্যাকটিস (IDOR রিপোর্ট)"] },
+        { name: "মাস ৬", date: "১ অক্টোবর – ৩১ অক্টোবর", focus: "XSS (Reflected + Stored)", weeks: ["সপ্তাহ ২১: XSS কিভাবে কাজ করে – ডকুমেন্টেশন পড়া","সপ্তাহ ২২: Reflected XSS ল্যাব ও পেলোড ক্রিয়েশন","সপ্তাহ ২৩: Stored XSS ল্যাব ও ইমপ্যাক্ট বিশ্লেষণ","সপ্তাহ ২৪: ০xPrial ভাইয়ের XSS PHP স্ক্রিপ্ট চালানো"] },
+        { name: "মাস ৭", date: "১ নভেম্বর – ৩০ নভেম্বর", focus: "DOM XSS ও SQL ইনজেকশন শুরু", weeks: ["সপ্তাহ ২৫: DOM based XSS – JS কোড বিশ্লেষণ","সপ্তাহ ২৬: SQL ইনজেকশন বেসিক (' or 1=1 --)","সপ্তাহ ২৭: ইউনিয়ন বেসড SQLi ল্যাব","সপ্তাহ ২৮: SQLmap টুল বোঝা (ম্যানুয়াল জানতে হবে)"] },
+        { name: "মাস ৮", date: "১ ডিসেম্বর – ৩১ ডিসেম্বর", focus: "SQL ইনজেকশন অ্যাডভান্স ও প্রথম VDP রিপোর্ট", weeks: ["সপ্তাহ ২৯: ব্লাইন্ড SQLi (টাইম বেসড, বুলিয়ান)","সপ্তাহ ৩০: WAF বাইপাস টেকনিক (বেসিক)","সপ্তাহ ৩১: একটি VDP প্রোগ্রাম বাছাই ও রিকন","সপ্তাহ ৩২: প্রথম রিপোর্ট জমা দেওয়া (ছোট বাগ হলেও)"] },
+        { name: "মাস ৯", date: "১ জানুয়ারি – ৩১ জানুয়ারি", focus: "CSRF ও SSRF", weeks: ["সপ্তাহ ৩৩: CSRF – টোকেন মিসিং ইস্যু","সপ্তাহ ৩৪: CSRF পিওসি HTML বানানো","সপ্তাহ ৩৫: SSRF – ইন্টারনাল নেটওয়ার্ক অ্যাক্সেস","সপ্তাহ ৩৬: SSRF থেকে ক্লাউড মেটাডাটা স্টিল করা"] },
+        { name: "মাস ১০", date: "১ ফেব্রুয়ারি – ২৮ ফেব্রুয়ারি", focus: "XXE ও ফাইল আপলোড", weeks: ["সপ্তাহ ৩৭: XXE – XML পার্সার আক্রমণ","সপ্তাহ ৩৮: XXE ল্যাব ও রিডিং ফাইল","সপ্তাহ ৩৯: ফাইল আপলোড – শেল আপলোড টেকনিক","সপ্তাহ ৪০: কন্টেন্ট টাইপ বাইপাস ও .htaccess"] },
+        { name: "মাস ১১", date: "১ মার্চ – ৩১ মার্চ", focus: "কম্যান্ড ইনজেকশন ও রেস কন্ডিশন", weeks: ["সপ্তাহ ৪১: কম্যান্ড ইনজেকশন – ; ls, | whoami","সপ্তাহ ৪২: ব্লাইন্ড কম্যান্ড ইনজেকশন টেস্টিং","সপ্তাহ ৪৩: রেস কন্ডিশন ধারণা ও ল্যাব","সপ্তাহ ৪৪: Turbo Intruder দিয়ে রেস কন্ডিশন টেস্ট"] },
+        { name: "মাস ১২", date: "১ এপ্রিল – ৩০ এপ্রিল", focus: "রাইটআপ এনালাইসিস ও প্র্যাকটিস ক্যাম্প", weeks: ["সপ্তাহ ৪৫: HackerOne Hacktivity থেকে ১০টি রিপোর্ট পড়া","সপ্তাহ ৪৬: ০xPrial ও তাহসিন ভাইয়ের রিসোর্স ফলো করা","সপ্তাহ ৪৭: গত ১১ মাসের নোটস রিভিশন","সপ্তাহ ৪৮: বছর ১ এর ফাইনাল টেস্ট: CTF বা VDP টেস্ট"] }
     ];
 
     const year2Months = [
-        { name: "মাস ১৩", date: "১ মে – ৩১ মে", focus: "JWT টোকেন হ্যাকিং", weeks: ["সপ্তাহ ৪৯: JWT স্ট্রাকচার","সপ্তাহ ৫০: নল সিগনেচার অ্যাটাক","সপ্তাহ ৫১: কিদ ইনজেকশন","সপ্তাহ ৫২: JWT টুলস"] },
-        { name: "মাস ১৪", date: "১ জুন – ৩০ জুন", focus: "GraphQL এন্ডপয়েন্ট টেস্টিং", weeks: ["সপ্তাহ ৫৩: GraphQL বেসিক","সপ্তাহ ৫৪: ইন্ট্রোস্পেকশন স্কিমা","সপ্তাহ ৫৫: GraphQL IDOR","সপ্তাহ ৫৬: ক্লেয়ার টুলস"] },
-        { name: "মাস ১৫", date: "১ জুলাই – ৩১ জুলাই", focus: "সোর্স কোড রিভিউ বেসিক", weeks: ["সপ্তাহ ৫৭: গিটহাবে কোড পড়া","সপ্তাহ ৫৮: সিকিউরিটি ফাংশন চেনা","সপ্তাহ ৫৯: হার্ডকোডেড ক্রেডেনশিয়াল","সপ্তাহ ৬০: ডিপেন্ডেন্সি চেক"] },
-        { name: "মাস ১৬", date: "১ আগস্ট – ৩১ আগস্ট", focus: "রিকন অটোমেশন (পাইথন)", weeks: ["সপ্তাহ ৬১: সাবডোমেইন স্ক্রিপ্ট","সপ্তাহ ৬২: HTTP প্রোবিং স্ক্রিপ্ট","সপ্তাহ ৬৩: স্ক্রিনশট টুল","সপ্তাহ ৬৪: অল-ইন-ওয়ান রিকন"] },
-        { name: "মাস ১৭", date: "১ সেপ্টেম্বর – ৩০ সেপ্টেম্বর", focus: "Bugcrowd Beginners প্রোগ্রাম", weeks: ["সপ্তাহ ৬৫: একাউন্ট খোলা","সপ্তাহ ৬৬: স্কোপ ও নিয়ম পড়া","সপ্তাহ ৬৭: রিকন ও টেস্টিং","সপ্তাহ ৬৮: লো/মিডিয়াম বাগ রিপোর্ট"] },
-        { name: "মাস ১৮", date: "১ অক্টোবর – ৩১ অক্টোবর", focus: "HackerOne VDP থেকে বাউন্টি", weeks: ["সপ্তাহ ৬৯: প্রোফাইল কমপ্লিট","সপ্তাহ ৭০: পাবলিক VDP জয়েন
+        { name: "মাস ১৩", date: "১ মে – ৩১ মে", focus: "JWT টোকেন হ্যাকিং", weeks: ["সপ্তাহ ৪৯: JWT স্ট্রাকচার – হেডার, পেলোড, সিগনেচার","সপ্তাহ ৫০: নল সিগনেচার অ্যাটাক ও JWT None","সপ্তাহ ৫১: কিদ (Key ID) ইনজেকশন","সপ্তাহ ৫২: JWT টুলস (jwt_tool, crackjwt)"] },
+        { name: "মাস ১৪", date: "১ জুন – ৩০ জুন", focus: "GraphQL এন্ডপয়েন্ট টেস্টিং", weeks: ["সপ্তাহ ৫৩: GraphQL বেসিক – কোয়েরি ও মিউটেশন","সপ্তাহ ৫৪: ইন্ট্রোস্পেকশন স্কিমা ডাম্প","সপ্তাহ ৫৫: GraphQL IDOR ও ইনজেকশন","সপ্তাহ ৫৬: ক্লেয়ার (Clair) ও ইনট্রোস্পেক্ট টুলস"] },
+        { name: "মাস ১৫", date: "১ জুলাই – ৩১ জুলাই", focus: "সোর্স কোড রিভিউ বেসিক", weeks: ["সপ্তাহ ৫৭: গিটহাবে ওপেন সোর্স প্রোজেক্টে কোড পড়া","সপ্তাহ ৫৮: পিএইচপি/জাভাস্ক্রিপ্টে সিকিউরিটি ফাংশন চেনা","সপ্তাহ ৫৯: হার্ডকোডেড ক্রেডেনশিয়াল সার্চ","সপ্তাহ ৬০: ডিপেন্ডেন্সি চেক (Snyk, Dependabot)"] },
+        { name: "মাস ১৬", date: "১ আগস্ট – ৩১ আগস্ট", focus: "রিকন অটোমেশন (পাইথন)", weeks: ["সপ্তাহ ৬১: সাবডোমেইন স্ক্রিপ্ট লেখা (requests + threading)","সপ্তাহ ৬২: HTTP প্রোবিং স্ক্রিপ্ট (status code চেক)","সপ্তাহ ৬৩: স্ক্রিনশট নেওয়ার টুল বানানো","সপ্তাহ ৬৪: অল-ইন-ওয়ান রিকন স্ক্রিপ্ট তৈরি"] },
+        { name: "মাস ১৭", date: "১ সেপ্টেম্বর – ৩০ সেপ্টেম্বর", focus: "Bugcrowd Beginners প্রোগ্রাম", weeks: ["সপ্তাহ ৬৫: Bugcrowd একাউন্ট খোলা ও Beginners প্রোগ্রাম","সপ্তাহ ৬৬: প্রোগ্রামের স্কোপ ও নিয়ম পড়া","সপ্তাহ ৬৭: রিকন ও টেস্টিং শুরু (ম্যানুয়াল)","সপ্তাহ ৬৮: ১টি লো/মিডিয়াম বাগ রিপোর্ট জমা"] },
+        { name: "মাস ১৮", date: "১ অক্টোবর – ৩১ অক্টোবর", focus: "HackerOne – VDP থেকে বাউন্টি", weeks: ["সপ্তাহ ৬৯: HackerOne প্রোফাইল কমপ্লিট করা","সপ্তাহ ৭০: পাবলিক VDP প্রোগ্রামে জয়েন (যেমন: U.S. DOD)","সপ্তাহ ৭১: নিয়মিত টেস্টিং ও রিপোর্ট লেখার প্র্যাকটিস","সপ্তাহ ৭২: ২টি ভ্যালিড বাগ রিপোর্ট (VDP)"] },
+        { name: "মাস ১৯", date: "১ নভেম্বর – ৩০ নভেম্বর", focus: "প্রাইভেট প্রোগ্রামে ইনভাইট পাওয়ার কৌশল", weeks: ["সপ্তাহ ৭৩: পাবলিক প্রোগ্রামে একটিভ থাকা ও প্রোফাইল বিল্ডিং","সপ্তাহ ৭৪: লিংকডইন ও টুইটারে নেটওয়ার্কিং","সপ্তাহ ৭৫: ওপেন সোর্স কন্ট্রিবিউশন (টুলস বা রাইটআপ)","সপ্তাহ ৭৬: প্রাইভেট প্রোগ্রামের ইনভাইট চেক ও জয়েন"] },
+        { name: "মাস ২০", date: "১ ডিসেম্বর – ৩১ ডিসেম্বর", focus: "প্রো রিপোর্টিং ও নেগোসিয়েশন", weeks: ["সপ্তাহ ৭৭: পিওসি ভিডিও বানানো (OBS Studio)","সপ্তাহ ৭৮: বিস্তারিত রিপোর্ট টেমপ্লেট তৈরি (মার্কডাউন)","সপ্তাহ ৭৯: বাউন্টি নেগোসিয়েশন – কিভাবে ইমপ্যাক্ট দেখাবেন","সপ্তাহ ৮০: ৩টি প্রোগ্রামে একটিভ থাকা ও রিপোর্ট সাবমিট"] },
+        { name: "মাস ২১", date: "১ জানুয়ারি – ৩১ জানুয়ারি", focus: "টুলচেইন অপটিমাইজেশন", weeks: ["সপ্তাহ ৮১: আপনার সব টুল এক স্ক্রিপ্টে সংযুক্ত করা","সপ্তাহ ৮২: নোটস সিস্টেম তৈরি (Obsidian বা Notion)","সপ্তাহ ৮৩: রিপিটেটিভ কাজের অটোমেশন (Intruder + Grep)","সপ্তাহ ৮৪: ডকার বা ভার্চুয়াল এনভায়রনমেন্ট সেটআপ"] },
+        { name: "মাস ২২", date: "১ ফেব্রুয়ারি – ২৮ ফেব্রুয়ারি", focus: "বিগ ইনপ্যাক্ট বাগ ফোকাস", weeks: ["সপ্তাহ ৮৫: এসিএল (ACL) মিসকনফিগারেশন","সপ্তাহ ৮৬: বিজনেস লজিক এরর (ডিসকাউন্ট, অর্ডার)","সপ্তাহ ৮৭: রেইট লিমিট বাইপাস ও রিসোর্স এক্সহস্টেশন","সপ্তাহ ৮৮: ১টি মিডিয়াম বা হাই বাগ রিপোর্ট"] },
+        { name: "মাস ২৩", date: "১ মার্চ – ৩১ মার্চ", focus: "কমিউনিটি বিল্ডিং ও ব্র্যান্ডিং", weeks: ["সপ্তাহ ৮৯: মিডিয়ামে প্রথম ব্লগ পোস্ট লেখা","সপ্তাহ ৯০: টুইটারে আপনার ফাইন্ডিং শেয়ার করা","সপ্তাহ ৯১: একটি ওপেন সোর্স টুল পাবলিশ করা","সপ্তাহ ৯২: লিংকডইন প্রোফাইল আপডেট ও নেটওয়ার্কিং"] },
+        { name: "মাস ২৪", date: "১ এপ্রিল – ৩০ এপ্রিল", focus: "ফাইনাল লেগ: লঞ্চ ও বিয়ন্ড", weeks: ["সপ্তাহ ৯৩: ২ বছরের জার্নির রিভিউ ও পোর্টফোলিও তৈরি","সপ্তাহ ৯৪: প্রাইভেট প্রোগ্রাম থেকে কনসিস্টেন্ট ইনকাম শুরু","সপ্তাহ ৯৫: সিদ্ধান্ত: ফুলটাইম বাগ হান্টিং নাকি জব?","সপ্তাহ ৯৬: মিশন সম্পন্ন – সার্টিফিকেট নিজেকে দেওয়া 🎉"] }
+    ];
+
+    // localStorage key
+    const STORAGE_KEY = "bug_hunting_roadmap_v1";
+
+    function loadProgress() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if(saved) {
+            try {
+                return JSON.parse(saved);
+            } catch(e) { return {}; }
+        }
+        return {};
+    }
+
+    function saveProgress(progress) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function generateWeekId(monthIdx, weekIdx, year) {
+        return `${year}_m${monthIdx}_w${weekIdx}`;
+    }
+
+    function render() {
+        const container = document.getElementById('roadmapContainer');
+        container.innerHTML = '';
+        const progress = loadProgress();
+
+        // বছর ১
+        const year1Div = document.createElement('div');
+        year1Div.className = 'year-section';
+        year1Div.innerHTML = `<div class="year-title">📘 বছর ১ — ফাউন্ডেশন ও দক্ষতা অর্জন (দিন ১ – ৩৬৫)</div>`;
+        const grid1 = document.createElement('div');
+        grid1.className = 'month-grid';
+        year1Months.forEach((month, idx) => {
+            const card = createMonthCard(month, idx, 'year1', progress);
+            grid1.appendChild(card);
+        });
+        year1Div.appendChild(grid1);
+        container.appendChild(year1Div);
+
+        // বছর ২
+        const year2Div = document.createElement('div');
+        year2Div.className = 'year-section';
+        year2Div.innerHTML = `<div class="year-title">🚀 বছর ২ — প্র্যাকটিস, স্পেশালাইজেশন ও উপার্জন (দিন ৩৬৬ – ৭৩০)</div>`;
+        const grid2 = document.createElement('div');
+        grid2.className = 'month-grid';
+        year2Months.forEach((month, idx) => {
+            const card = createMonthCard(month, idx, 'year2', progress);
+            grid2.appendChild(card);
+        });
+        year2Div.appendChild(grid2);
+        container.appendChild(year2Div);
+
+        attachCheckEvents(progress);
+        updateStats(progress);
+    }
+
+    function createMonthCard(month, monthIndex, year, progress) {
+        const card = document.createElement('div');
+        card.className = 'month-card';
+        card.innerHTML = `
+            <div class="month-header">
+                <span class="month-name">${month.name}</span>
+                <span class="date-range">${month.date}</span>
+            </div>
+            <div class="focus">🎯 ${month.focus}</div>
+            <div class="weeks-list" data-month="${year}_m${monthIndex}">
+                ${month.weeks.map((weekText, wIdx) => {
+                    const weekId = generateWeekId(monthIndex, wIdx, year);
+                    const isChecked = progress[weekId] === true;
+                    return `
+                        <div class="week-item" data-week-id="${weekId}">
+                            <div class="week-check ${isChecked ? 'checked' : ''}"></div>
+                            <div class="week-text">${weekText}</div>
+                        </div>
+                    `;
+                }).join('')}
+            </div>
+        `;
+        return card;
+    }
+
+    function attachCheckEvents(progress) {
+        document.querySelectorAll('.week-check').forEach(check => {
+            const parent = check.closest('.week-item');
+            if(!parent) return;
+            const weekId = parent.dataset.weekId;
+            // remove old listener by cloning? better to add fresh event
+            check.removeEventListener('click', check.clickHandler);
+            const handler = (e) => {
+                e.stopPropagation();
+                const newProgress = loadProgress();
+                const current = newProgress[weekId] || false;
+                if(current) {
+                    delete newProgress[weekId];
+                    check.classList.remove('checked');
+                } else {
+                    newProgress[weekId] = true;
+                    check.classList.add('checked');
+                }
+                saveProgress(newProgress);
+                updateStats(newProgress);
+            };
+            check.clickHandler = handler;
+            check.addEventListener('click', handler);
+        });
+    }
+
+    function updateStats(progress) {
+        let year1Done = 0, year2Done = 0;
+        const totalWeeksYear1 = year1Months.reduce((acc, m) => acc + m.weeks.length, 0);
+        const totalWeeksYear2 = year2Months.reduce((acc, m) => acc + m.weeks.length, 0);
+        
+        // Year 1 count
+        year1Months.forEach((month, mIdx) => {
+            month.weeks.forEach((_, wIdx) => {
+                const id = generateWeekId(mIdx, wIdx, 'year1');
+                if(progress[id]) year1Done++;
+            });
+        });
+        // Year 2 count
+        year2Months.forEach((month, mIdx) => {
+            month.weeks.forEach((_, wIdx) => {
+                const id = generateWeekId(mIdx, wIdx, 'year2');
+                if(progress[id]) year2Done++;
+            });
+        });
+
+        const year1Percent = totalWeeksYear1 ? Math.round((year1Done / totalWeeksYear1) * 100) : 0;
+        const year2Percent = totalWeeksYear2 ? Math.round((year2Done / totalWeeksYear2) * 100) : 0;
+        document.getElementById('year1Percent').innerText = `${year1Percent}%`;
+        document.getElementById('year2Percent').innerText = `${year2Percent}%`;
+        document.getElementById('totalDone').innerText = year1Done + year2Done;
+        
+        const year1Dot = document.getElementById('year1Dot');
+        const year2Dot = document.getElementById('year2Dot');
+        if(year1Percent === 100) year1Dot.classList.add('active'); else year1Dot.classList.remove('active');
+        if(year2Percent === 100) year2Dot.classList.add('active'); else year2Dot.classList.remove('active');
+    }
+
+    function resetAllProgress() {
+        if(confirm("⚠️ সতর্কতা: সব সপ্তাহের প্রগ্রেস মুছে যাবে। আপনি কি নিশ্চিত?")) {
+            localStorage.removeItem(STORAGE_KEY);
+            render();  // রি-রেন্ডার
+        }
+    }
+
+    document.getElementById('resetAllBtn').addEventListener('click', resetAllProgress);
+
+    render();
+</script>
+</body>
+</html>
